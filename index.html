@@ -4,21 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Translator Huruf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <h1>Translator Huruf</h1>
-<select id="kodeSelect">
-    <option value="FUBAR">FUBAR</option>
-    <option value="MEOWING">MEOWING</option>
-    <option value="ZOLA">ZOLA</option>
-    <option value="GUDUT">GUDUT</option>
-</select>
+        <select id="kodeSelect">
+            <optgroup label="1) Code">
+                <option value="CODE:FUBAR">FUBAR</option>
+                <option value="CODE:MEOWING">MEOWING</option>
+                <option value="CODE:ZOLA">ZOLA</option>
+                <option value="CODE:GUDUT">GUDUT</option>
+            </optgroup>
+            <optgroup label="2) Decode">
+                <option value="DECODE:FUBAR">Decode FUBAR</option>
+                <option value="DECODE:MEOWING">Decode MEOWING</option>
+                <option value="DECODE:ZOLA">Decode ZOLA</option>
+                <option value="DECODE:GUDUT">Decode GUDUT</option>
+            </optgroup>
+        </select>
         <textarea id="inputText" placeholder="Masukkan teks di sini..."></textarea>
         <button onclick="translateText()">Terjemahkan</button>
         <h2>Hasil Terjemahan:</h2>
         <p id="resultText"></p>
+        <button id="copyButton" onclick="copyResult()" disabled>Salin</button>
     </div>
 
     <script src="script.js"></script>

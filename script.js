@@ -26,20 +26,31 @@ const gudutCode = {
     Y: 'E', Z: 'F'
 };
 
+const kodeList = {
+    FUBAR: fubarCode,
+    MEOWING: meowingCode,
+    ZOLA: zolaCode,
+    GUDUT: gudutCode
+};
+
+// Membalik tabel kode untuk decode (mis. F → A pada FUBAR)
+function balikKode(code) {
+    const hasil = {};
+    for (const huruf in code) {
+        hasil[code[huruf]] = huruf;
+    }
+    return hasil;
+}
+
 function translateText() {
     const inputText = document.getElementById('inputText').value.toUpperCase();
     const kodeSelect = document.getElementById('kodeSelect').value;
-    let code = {};
 
-    // Menentukan kode yang dipilih oleh user
-    if (kodeSelect === 'FUBAR') {
-        code = fubarCode;
-    } else if (kodeSelect === 'MEOWING') {
-        code = meowingCode;
-    } else if (kodeSelect === 'ZOLA') {
-        code = zolaCode;
-    } else if (kodeSelect === 'GUDUT') {
-        code = gudutCode;
+    // Nilai pilihan berbentuk "CODE:FUBAR" atau "DECODE:FUBAR"
+    const [mode, nama] = kodeSelect.split(':');
+    let code = kodeList[nama];
+    if (mode === 'DECODE') {
+        code = balikKode(code);
     }
 
     let translatedText = '';
@@ -53,4 +64,39 @@ function translateText() {
     }
 
     document.getElementById('resultText').textContent = translatedText;
+    document.getElementById('copyButton').disabled = translatedText === '';
+}
+
+function copyResult() {
+    const text = document.getElementById('resultText').textContent;
+    const button = document.getElementById('copyButton');
+    if (!text) return;
+
+    const tandaiTersalin = () => {
+        button.textContent = 'Tersalin!';
+        setTimeout(() => { button.textContent = 'Salin'; }, 1500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(tandaiTersalin).catch(() => salinCadangan(text, tandaiTersalin));
+    } else {
+        salinCadangan(text, tandaiTersalin);
+    }
+}
+
+// Cara lama untuk browser yang tidak mendukung navigator.clipboard
+function salinCadangan(text, selesai) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+        document.execCommand('copy');
+        selesai();
+    } catch (e) {
+        alert('Gagal menyalin. Silakan salin manual.');
+    }
+    document.body.removeChild(area);
 }
