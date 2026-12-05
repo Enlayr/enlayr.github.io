@@ -3,15 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Translator Huruf</title>
+    <title>Strata — Sandi Berlapis</title>
+    <meta name="description" content="Strata: ubah pesan jadi sandi berlapis sampai 4 level, lalu buka kembali dengan kata sandi yang sama.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>Translator Huruf</h1>
+        <header class="brand">
+            <svg class="brand-logo" viewBox="24 24 112 112" aria-hidden="true">
+                <defs>
+                    <clipPath id="blokStrata">
+                        <rect x="24" y="24" width="112" height="112" rx="22"/>
+                    </clipPath>
+                </defs>
+                <g clip-path="url(#blokStrata)">
+                    <g transform="rotate(-45 80 80)">
+                        <rect x="-40" y="-14" width="240" height="28" fill="#FFFFFF" fill-opacity="0.35"/>
+                        <rect x="-40" y="18" width="240" height="28" fill="#FFFFFF" fill-opacity="0.6"/>
+                        <rect x="-40" y="50" width="240" height="28" fill="#FF3B9D"/>
+                        <rect x="-40" y="82" width="240" height="28" fill="#FFFFFF"/>
+                        <rect x="-40" y="114" width="240" height="28" fill="#FFFFFF" fill-opacity="0.6"/>
+                        <rect x="-40" y="146" width="240" height="28" fill="#FFFFFF" fill-opacity="0.35"/>
+                    </g>
+                </g>
+            </svg>
+            <h1>STRATA</h1>
+        </header>
+        <p class="tagline">Sandi berlapis, seperti tajuk hutan</p>
 
         <div class="mode" role="radiogroup" aria-label="Mode">
             <label><input type="radio" name="mode" value="CODE" checked> Code</label>

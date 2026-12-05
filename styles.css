@@ -43,21 +43,42 @@ body {
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-h1 {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 2rem;
-    letter-spacing: 3px;
-    margin: 0 0 8px;
-    color: var(--putih);
-    text-shadow: 0 0 18px rgba(255, 59, 157, 0.45);
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }
 
-h1::after {
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 12px rgba(255, 59, 157, 0.35));
+}
+
+h1 {
+    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 8px;
+    margin: 0;
+    color: var(--putih);
+}
+
+.tagline {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--putih-redup);
+}
+
+.tagline::after {
     content: '';
     display: block;
     width: 90px;
     height: 3px;
-    margin: 14px auto 18px;
+    margin: 16px auto 20px;
     border-radius: 3px;
     background: linear-gradient(90deg, transparent, var(--pink), transparent);
 }
@@ -295,6 +316,12 @@ button:active:not(:disabled) {
     }
 
     h1 {
-        font-size: 1.6rem;
+        font-size: 1.9rem;
+        letter-spacing: 6px;
+    }
+
+    .brand-logo {
+        width: 42px;
+        height: 42px;
     }
 }

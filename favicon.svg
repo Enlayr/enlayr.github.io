@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 112 112">
+  <defs>
+    <clipPath id="blok">
+      <rect x="24" y="24" width="112" height="112" rx="22"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#blok)">
+    <rect x="24" y="24" width="112" height="112" fill="#0B1F6B"/>
+    <g transform="rotate(-45 80 80)">
+      <rect x="-40" y="-14" width="240" height="28" fill="#FFFFFF" fill-opacity="0.35"/>
+      <rect x="-40" y="18" width="240" height="28" fill="#FFFFFF" fill-opacity="0.6"/>
+      <rect x="-40" y="50" width="240" height="28" fill="#FF3B9D"/>
+      <rect x="-40" y="82" width="240" height="28" fill="#FFFFFF"/>
+      <rect x="-40" y="114" width="240" height="28" fill="#FFFFFF" fill-opacity="0.6"/>
+      <rect x="-40" y="146" width="240" height="28" fill="#FFFFFF" fill-opacity="0.35"/>
+    </g>
+  </g>
+</svg>
