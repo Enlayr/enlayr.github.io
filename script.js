@@ -91,17 +91,17 @@ function cekKunci() {
         if (kunci.length === 0) {
             aturInfo(info, '', false);
         } else if (i >= aktif) {
-            aturInfo(info, 'Tidak dipakai, karena Level ' + (aktif + 1) + ' kosong.', true);
+            aturInfo(info, 'Not used, because Level ' + (aktif + 1) + ' is empty.', true);
         } else if (i === 0) {
             if (kunci[0] === 0) {
-                aturInfo(info, 'Huruf pertama A = lompat 0, jadi Level 1 tidak mengubah apa-apa.', true);
+                aturInfo(info, 'First letter A = shift 0, so Level 1 changes nothing.', true);
             } else {
-                aturInfo(info, 'Semua huruf lompat ' + kunci[0] + ' langkah (A → ' + String.fromCharCode(65 + kunci[0]) + ').', false);
+                aturInfo(info, 'Every letter shifts ' + kunci[0] + ' steps (A → ' + String.fromCharCode(65 + kunci[0]) + ').', false);
             }
         } else if (kunci.includes(0)) {
-            aturInfo(info, 'Ada huruf A (lompat 0): huruf pesan pada giliran itu tidak berubah di level ini.', true);
+            aturInfo(info, 'Contains the letter A (shift 0): message letters on that turn stay unchanged at this level.', true);
         } else {
-            aturInfo(info, 'Lompatan bergiliran: ' + kunci.join(', ') + '.', false);
+            aturInfo(info, 'Rotating shifts: ' + kunci.join(', ') + '.', false);
         }
     }
 
@@ -111,7 +111,7 @@ function cekKunci() {
     } else {
         const urutan = [];
         for (let i = 1; i <= aktif; i++) urutan.push('Level ' + i);
-        ringkasan.textContent = 'Sandi memakai ' + aktif + ' level: ' + urutan.join(' → ') + '.';
+        ringkasan.textContent = 'Using ' + aktif + (aktif === 1 ? ' level: ' : ' levels: ') + urutan.join(' → ') + '.';
     }
 }
 
@@ -129,7 +129,7 @@ function translateText() {
     const mode = ambilMode();
 
     if (aktif === 0) {
-        tampilkanHasil('Isi dulu Sandi Level 1 (minimal satu huruf).', true);
+        tampilkanHasil('Fill in Level 1 first (at least one letter).', true);
         return;
     }
 
@@ -157,8 +157,8 @@ function copyResult() {
     if (!text) return;
 
     const tandaiTersalin = () => {
-        button.textContent = 'Tersalin!';
-        setTimeout(() => { button.textContent = 'Salin'; }, 1500);
+        button.textContent = 'Copied!';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1500);
     };
 
     if (navigator.clipboard && window.isSecureContext) {
@@ -180,7 +180,7 @@ function salinCadangan(text, selesai) {
         document.execCommand('copy');
         selesai();
     } catch (e) {
-        alert('Gagal menyalin. Silakan salin manual.');
+        alert('Could not copy. Please copy it manually.');
     }
     document.body.removeChild(area);
 }
