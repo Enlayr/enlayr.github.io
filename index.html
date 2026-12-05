@@ -12,20 +12,38 @@
 <body>
     <div class="container">
         <h1>Translator Huruf</h1>
-        <select id="kodeSelect">
-            <optgroup label="1) Code">
-                <option value="CODE:FUBAR">FUBAR</option>
-                <option value="CODE:MEOWING">MEOWING</option>
-                <option value="CODE:ZOLA">ZOLA</option>
-                <option value="CODE:GUDUT">GUDUT</option>
-            </optgroup>
-            <optgroup label="2) Decode">
-                <option value="DECODE:FUBAR">Decode FUBAR</option>
-                <option value="DECODE:MEOWING">Decode MEOWING</option>
-                <option value="DECODE:ZOLA">Decode ZOLA</option>
-                <option value="DECODE:GUDUT">Decode GUDUT</option>
-            </optgroup>
-        </select>
+
+        <div class="mode" role="radiogroup" aria-label="Mode">
+            <label><input type="radio" name="mode" value="CODE" checked> Code</label>
+            <label><input type="radio" name="mode" value="DECODE"> Decode</label>
+        </div>
+
+        <div class="level">
+            <label for="kunci1">Sandi Level 1 <span class="ket">hanya huruf pertama yang dipakai</span></label>
+            <input type="text" id="kunci1" placeholder="mis. Gunung" autocomplete="off" oninput="cekKunci()">
+            <small id="info1" class="info"></small>
+        </div>
+
+        <div class="level">
+            <label for="kunci2">Sandi Level 2 <span class="ket">semua huruf dipakai</span></label>
+            <input type="text" id="kunci2" placeholder="mis. Merbabu" autocomplete="off" oninput="cekKunci()">
+            <small id="info2" class="info"></small>
+        </div>
+
+        <div class="level">
+            <label for="kunci3">Sandi Level 3 <span class="ket">semua huruf dipakai</span></label>
+            <input type="text" id="kunci3" placeholder="mis. Sawah" autocomplete="off" oninput="cekKunci()">
+            <small id="info3" class="info"></small>
+        </div>
+
+        <div class="level">
+            <label for="kunci4">Sandi Level 4 <span class="ket">semua huruf dipakai</span></label>
+            <input type="text" id="kunci4" placeholder="mis. Sungai" autocomplete="off" oninput="cekKunci()">
+            <small id="info4" class="info"></small>
+        </div>
+
+        <p id="ringkasan" class="ringkasan"></p>
+
         <textarea id="inputText" placeholder="Masukkan teks di sini..."></textarea>
         <button onclick="translateText()">Terjemahkan</button>
         <h2>Hasil Terjemahan:</h2>

@@ -177,6 +177,120 @@ button:active:not(:disabled) {
     cursor: not-allowed;
 }
 
+/* Pilihan mode Code / Decode */
+.mode {
+    display: flex;
+    max-width: 440px;
+    margin: 0 auto 8px;
+    border: 1px solid var(--emas-redup);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mode label {
+    flex: 1;
+    cursor: pointer;
+}
+
+.mode input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode label {
+    display: block;
+    padding: 11px 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--abu);
+    transition: background 0.2s, color 0.2s;
+}
+
+.mode label:has(input:checked) {
+    background: linear-gradient(135deg, var(--emas-terang), var(--emas) 55%, #b8922c);
+    color: var(--hitam);
+}
+
+.mode label:has(input:focus-visible) {
+    outline: 2px solid var(--emas-terang);
+    outline-offset: -2px;
+}
+
+/* Kolom sandi level */
+.level {
+    max-width: 440px;
+    margin: 14px auto 0;
+    text-align: left;
+}
+
+.level label {
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--emas);
+    margin-bottom: 6px;
+}
+
+.level .ket {
+    font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--abu);
+    margin-left: 6px;
+}
+
+.level input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: 10px;
+    background: var(--hitam-kolom);
+    color: var(--gading);
+    border: 1px solid var(--emas-redup);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.level input:focus {
+    border-color: var(--emas);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.level input::placeholder {
+    color: var(--abu);
+}
+
+.info {
+    display: block;
+    min-height: 1em;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--zamrud-terang);
+}
+
+.info.peringatan {
+    color: var(--emas-terang);
+}
+
+.ringkasan {
+    max-width: 440px;
+    min-height: 1em;
+    margin: 14px auto 4px;
+    font-size: 0.85rem;
+    color: var(--emas);
+    text-align: left;
+}
+
+#resultText.galat {
+    color: var(--abu);
+    font-family: inherit;
+    letter-spacing: 0;
+    border-left-color: var(--abu);
+}
+
 @media (max-width: 480px) {
     body {
         padding: 20px 12px;

@@ -1,70 +1,154 @@
-const fubarCode = {
-    A: 'F', B: 'G', C: 'H', D: 'I', E: 'J', F: 'K', G: 'L', H: 'M',
-    I: 'N', J: 'O', K: 'P', L: 'Q', M: 'R', N: 'S', O: 'T', P: 'U',
-    Q: 'V', R: 'W', S: 'X', T: 'Y', U: 'Z', V: 'A', W: 'B', X: 'C',
-    Y: 'D', Z: 'E'
-};
+// Translator Huruf — sandi sampai 4 level
+// Level 1:   hanya huruf PERTAMA kata sandi yang dipakai. Semua huruf pesan
+//            digeser sama jauhnya (A=0, B=1, ... Z=25).
+// Level 2-4: SEMUA huruf kata sandi dipakai bergiliran. Setiap huruf pesan
+//            digeser sesuai huruf kunci pada gilirannya; kunci diulang dari
+//            awal kalau pesannya lebih panjang.
+// Level yang kosong menghentikan sandi: level sesudahnya tidak dipakai.
+// Decode membuka dari luar ke dalam: level tertinggi dulu, turun ke Level 1.
 
-const meowingCode = {
-    A: 'M', B: 'N', C: 'O', D: 'P', E: 'Q', F: 'R', G: 'S', H: 'T',
-    I: 'U', J: 'V', K: 'W', L: 'X', M: 'Y', N: 'Z', O: 'A', P: 'B',
-    Q: 'C', R: 'D', S: 'E', T: 'F', U: 'G', V: 'H', W: 'I', X: 'J',
-    Y: 'K', Z: 'L'
-};
+const JUMLAH_LEVEL = 4;
 
-const zolaCode = {
-    A: 'Z', B: 'A', C: 'B', D: 'C', E: 'D', F: 'E', G: 'F', H: 'G',
-    I: 'H', J: 'I', K: 'J', L: 'K', M: 'L', N: 'M', O: 'N', P: 'O',
-    Q: 'P', R: 'Q', S: 'R', T: 'S', U: 'T', V: 'U', W: 'V', X: 'W',
-    Y: 'X', Z: 'Y'
-};
+// Ambil huruf A-Z saja dari kata sandi, lalu ubah jadi angka lompat
+function hurufKeLompat(kata) {
+    return kata.toUpperCase().replace(/[^A-Z]/g, '').split('').map(h => h.charCodeAt(0) - 65);
+}
 
-const gudutCode = {
-    A: 'G', B: 'H', C: 'I', D: 'J', E: 'K', F: 'L', G: 'M', H: 'N',
-    I: 'O', J: 'P', K: 'Q', L: 'R', M: 'S', N: 'T', O: 'U', P: 'V',
-    Q: 'W', R: 'X', S: 'Y', T: 'Z', U: 'A', V: 'B', W: 'C', X: 'D',
-    Y: 'E', Z: 'F'
-};
+// Geser satu huruf sejauh "langkah" (boleh negatif untuk mundur)
+function geser(huruf, langkah) {
+    const posisi = huruf.charCodeAt(0) - 65;
+    const baru = ((posisi + langkah) % 26 + 26) % 26;
+    return String.fromCharCode(baru + 65);
+}
 
-const kodeList = {
-    FUBAR: fubarCode,
-    MEOWING: meowingCode,
-    ZOLA: zolaCode,
-    GUDUT: gudutCode
-};
+function adalahHuruf(c) {
+    return c >= 'A' && c <= 'Z';
+}
 
-// Membalik tabel kode untuk decode (mis. F → A pada FUBAR)
-function balikKode(code) {
-    const hasil = {};
-    for (const huruf in code) {
-        hasil[code[huruf]] = huruf;
+// Level 1: satu angka lompat untuk semua huruf
+function sandiLevel1(teks, lompat, arah) {
+    let hasil = '';
+    for (const c of teks) {
+        hasil += adalahHuruf(c) ? geser(c, lompat * arah) : c;
     }
     return hasil;
 }
 
-function translateText() {
-    const inputText = document.getElementById('inputText').value.toUpperCase();
-    const kodeSelect = document.getElementById('kodeSelect').value;
-
-    // Nilai pilihan berbentuk "CODE:FUBAR" atau "DECODE:FUBAR"
-    const [mode, nama] = kodeSelect.split(':');
-    let code = kodeList[nama];
-    if (mode === 'DECODE') {
-        code = balikKode(code);
-    }
-
-    let translatedText = '';
-
-    for (let char of inputText) {
-        if (code[char]) {
-            translatedText += code[char];
+// Level 2: angka lompat bergiliran mengikuti huruf kata sandi.
+// Spasi, angka, dan tanda baca tidak memakai giliran kunci.
+function sandiLevel2(teks, daftarLompat, arah) {
+    let hasil = '';
+    let giliran = 0;
+    for (const c of teks) {
+        if (adalahHuruf(c)) {
+            const lompat = daftarLompat[giliran % daftarLompat.length];
+            hasil += geser(c, lompat * arah);
+            giliran++;
         } else {
-            translatedText += char; // Jika bukan huruf, biarkan tetap
+            hasil += c;
+        }
+    }
+    return hasil;
+}
+
+function ambilMode() {
+    const pilihan = document.querySelector('input[name="mode"]:checked');
+    return pilihan ? pilihan.value : 'CODE';
+}
+
+// Baca semua kolom sandi: [[lompat...], [lompat...], ...] untuk level 1-4
+function bacaSemuaKunci() {
+    const semua = [];
+    for (let i = 1; i <= JUMLAH_LEVEL; i++) {
+        semua.push(hurufKeLompat(document.getElementById('kunci' + i).value));
+    }
+    return semua;
+}
+
+// Berapa level yang aktif: berhenti di level kosong pertama
+function hitungLevelAktif(semuaKunci) {
+    let aktif = 0;
+    while (aktif < semuaKunci.length && semuaKunci[aktif].length > 0) {
+        aktif++;
+    }
+    return aktif;
+}
+
+function aturInfo(el, teks, peringatan) {
+    el.textContent = teks;
+    el.className = peringatan ? 'info peringatan' : 'info';
+}
+
+// Info kecil di bawah setiap kolom sandi, plus ringkasan level yang dipakai
+function cekKunci() {
+    const semuaKunci = bacaSemuaKunci();
+    const aktif = hitungLevelAktif(semuaKunci);
+
+    for (let i = 0; i < JUMLAH_LEVEL; i++) {
+        const kunci = semuaKunci[i];
+        const info = document.getElementById('info' + (i + 1));
+
+        if (kunci.length === 0) {
+            aturInfo(info, '', false);
+        } else if (i >= aktif) {
+            aturInfo(info, 'Tidak dipakai, karena Level ' + (aktif + 1) + ' kosong.', true);
+        } else if (i === 0) {
+            if (kunci[0] === 0) {
+                aturInfo(info, 'Huruf pertama A = lompat 0, jadi Level 1 tidak mengubah apa-apa.', true);
+            } else {
+                aturInfo(info, 'Semua huruf lompat ' + kunci[0] + ' langkah (A → ' + String.fromCharCode(65 + kunci[0]) + ').', false);
+            }
+        } else if (kunci.includes(0)) {
+            aturInfo(info, 'Ada huruf A (lompat 0): huruf pesan pada giliran itu tidak berubah di level ini.', true);
+        } else {
+            aturInfo(info, 'Lompatan bergiliran: ' + kunci.join(', ') + '.', false);
         }
     }
 
-    document.getElementById('resultText').textContent = translatedText;
-    document.getElementById('copyButton').disabled = translatedText === '';
+    const ringkasan = document.getElementById('ringkasan');
+    if (aktif === 0) {
+        ringkasan.textContent = '';
+    } else {
+        const urutan = [];
+        for (let i = 1; i <= aktif; i++) urutan.push('Level ' + i);
+        ringkasan.textContent = 'Sandi memakai ' + aktif + ' level: ' + urutan.join(' → ') + '.';
+    }
+}
+
+function tampilkanHasil(teks, galat) {
+    const result = document.getElementById('resultText');
+    result.textContent = teks;
+    result.classList.toggle('galat', !!galat);
+    document.getElementById('copyButton').disabled = galat || teks === '';
+}
+
+function translateText() {
+    const inputText = document.getElementById('inputText').value.toUpperCase();
+    const semuaKunci = bacaSemuaKunci();
+    const aktif = hitungLevelAktif(semuaKunci);
+    const mode = ambilMode();
+
+    if (aktif === 0) {
+        tampilkanHasil('Isi dulu Sandi Level 1 (minimal satu huruf).', true);
+        return;
+    }
+
+    tampilkanHasil(prosesSandi(inputText, semuaKunci.slice(0, aktif), mode), false);
+}
+
+// Jalankan semua level aktif. Code: Level 1 → terakhir. Decode: terakhir → Level 1.
+function prosesSandi(teks, kunciAktif, mode) {
+    const jalankan = (t, i, arah) => i === 0
+        ? sandiLevel1(t, kunciAktif[0][0], arah)
+        : sandiLevel2(t, kunciAktif[i], arah);
+
+    let hasil = teks;
+    if (mode === 'CODE') {
+        for (let i = 0; i < kunciAktif.length; i++) hasil = jalankan(hasil, i, 1);
+    } else {
+        for (let i = kunciAktif.length - 1; i >= 0; i--) hasil = jalankan(hasil, i, -1);
+    }
+    return hasil;
 }
 
 function copyResult() {
