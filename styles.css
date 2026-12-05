@@ -1,15 +1,16 @@
-/* Palet: Midnight Blue (dasar), Soft White, Hot Pink (aksen) */
+/* Palet Cyber Navy: Deep Navy (dasar), Ice White (teks), Electric Cyan (aksen) */
 :root {
-    --biru: #0B1F6B;
-    --biru-gelap: #071547;
-    --biru-kartu: #10267d;
-    --biru-kolom: #0a1a5c;
-    --biru-garis: rgba(255, 255, 255, 0.16);
-    --putih: #FFFFFF;
-    --putih-redup: rgba(255, 255, 255, 0.62);
-    --pink: #FF3B9D;
-    --pink-terang: #ff7cbd;
-    --pink-redup: rgba(255, 59, 157, 0.35);
+    --biru: #0A1A3F;
+    --biru-gelap: #06112B;
+    --biru-kartu: #10244F;
+    --biru-kolom: #081530;
+    --biru-garis: rgba(245, 248, 255, 0.16);
+    --putih: #F5F8FF;
+    --putih-redup: rgba(245, 248, 255, 0.66);
+    --pink: #00D1FF;
+    --pink-terang: #5CE1FF;
+    --pink-redup: rgba(0, 209, 255, 0.35);
+    --teks-aksen: #06112B;
 }
 
 * {
@@ -19,7 +20,7 @@
 body {
     font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
     background:
-        radial-gradient(circle at 15% 0%, rgba(255, 59, 157, 0.22), transparent 40%),
+        radial-gradient(circle at 15% 0%, rgba(0, 209, 255, 0.22), transparent 40%),
         radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.08), transparent 45%),
         linear-gradient(180deg, var(--biru) 0%, var(--biru-gelap) 100%);
     background-attachment: fixed;
@@ -38,8 +39,8 @@ body {
     border: 1px solid var(--biru-garis);
     border-radius: 20px;
     box-shadow:
-        0 24px 60px rgba(3, 9, 40, 0.65),
-        0 0 40px rgba(255, 59, 157, 0.12),
+        0 24px 60px rgba(2, 6, 20, 0.65),
+        0 0 40px rgba(0, 209, 255, 0.12),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -54,7 +55,7 @@ body {
     width: 52px;
     height: 52px;
     flex-shrink: 0;
-    filter: drop-shadow(0 0 12px rgba(255, 59, 157, 0.35));
+    filter: drop-shadow(0 0 12px rgba(0, 209, 255, 0.35));
 }
 
 h1 {
@@ -112,7 +113,7 @@ select, textarea {
 
 select:focus, textarea:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(255, 59, 157, 0.22);
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.22);
 }
 
 textarea {
@@ -129,17 +130,17 @@ button {
     cursor: pointer;
     font-weight: 700;
     letter-spacing: 1px;
-    color: var(--putih);
+    color: var(--teks-aksen);
     border: none;
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #e02585);
-    box-shadow: 0 8px 22px rgba(255, 59, 157, 0.35);
+    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #00A8D6);
+    box-shadow: 0 8px 22px rgba(0, 209, 255, 0.35);
     transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
 
 button:hover:not(:disabled) {
     transform: translateY(-1px);
     filter: brightness(1.06);
-    box-shadow: 0 12px 28px rgba(255, 59, 157, 0.5);
+    box-shadow: 0 12px 28px rgba(0, 209, 255, 0.5);
 }
 
 button:active:not(:disabled) {
@@ -174,8 +175,8 @@ button:active:not(:disabled) {
 
 #copyButton:hover:not(:disabled) {
     background: var(--pink);
-    color: var(--putih);
-    box-shadow: 0 8px 22px rgba(255, 59, 157, 0.4);
+    color: var(--teks-aksen);
+    box-shadow: 0 8px 22px rgba(0, 209, 255, 0.4);
 }
 
 #copyButton:disabled {
@@ -218,9 +219,9 @@ button:active:not(:disabled) {
 }
 
 .mode label:has(input:checked) {
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #e02585);
-    color: var(--putih);
-    box-shadow: 0 6px 16px rgba(255, 59, 157, 0.35);
+    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #00A8D6);
+    color: var(--teks-aksen);
+    box-shadow: 0 6px 16px rgba(0, 209, 255, 0.35);
 }
 
 .mode label:has(input:focus-visible) {
@@ -269,7 +270,7 @@ button:active:not(:disabled) {
 
 .level input:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(255, 59, 157, 0.22);
+    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.22);
 }
 
 .level input::placeholder {
