@@ -36,10 +36,13 @@
         <p class="tagline">Secrets, Layered.</p>
 
         <div class="mode" role="radiogroup" aria-label="Mode">
-            <label><input type="radio" name="mode" value="CODE" checked> Code</label>
-            <label><input type="radio" name="mode" value="DECODE"> Decode</label>
+            <label><input type="radio" name="mode" value="CODE" checked onchange="gantiMode()"> Code</label>
+            <label><input type="radio" name="mode" value="DECODE" onchange="gantiMode()"> Decode</label>
+            <label><input type="radio" name="mode" value="AES" onchange="gantiMode()"> AES</label>
+            <label><input type="radio" name="mode" value="AES_DECODE" onchange="gantiMode()"> AES Decode</label>
         </div>
 
+        <div id="panelEnlayr">
         <div class="level">
             <label for="kunci1">Level 1 <span class="ket">first letter only</span></label>
             <input type="text" id="kunci1" placeholder="e.g. Mountain" autocomplete="off" oninput="cekKunci()">
@@ -65,6 +68,14 @@
         </div>
 
         <p id="ringkasan" class="ringkasan"></p>
+        </div>
+
+        <div id="panelAes" class="level" hidden>
+            <label for="kunciAes">Secret key <span class="ket">AES-256 · bank-grade lock</span></label>
+            <input type="password" id="kunciAes" placeholder="Choose a strong key" autocomplete="off">
+            <label class="lihat"><input type="checkbox" onchange="lihatKunci(this)"> Show key</label>
+            <small class="info">Share this key privately. Without it, the message can never be opened.</small>
+        </div>
 
         <textarea id="inputText" placeholder="Type your message here..."></textarea>
         <button onclick="translateText()">Convert</button>

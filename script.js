@@ -122,7 +122,102 @@ function tampilkanHasil(teks, galat) {
     document.getElementById('copyButton').disabled = galat || teks === '';
 }
 
+// ===== Mode AES (AES-256-GCM, kunci diturunkan dengan PBKDF2) =====
+// Format hasil: base64( salt[16] | iv[12] | ciphertext+tag )
+const AES_ITERASI = 250000;
+
+function keBase64(bytes) {
+    let biner = '';
+    for (let i = 0; i < bytes.length; i++) biner += String.fromCharCode(bytes[i]);
+    return btoa(biner);
+}
+
+function dariBase64(teks) {
+    const biner = atob(teks.replace(/\s+/g, ''));
+    const bytes = new Uint8Array(biner.length);
+    for (let i = 0; i < biner.length; i++) bytes[i] = biner.charCodeAt(i);
+    return bytes;
+}
+
+async function turunkanKunci(kataSandi, salt) {
+    const bahan = await crypto.subtle.importKey('raw', new TextEncoder().encode(kataSandi), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: AES_ITERASI, hash: 'SHA-256' },
+        bahan,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+    );
+}
+
+async function aesKunci(teks, kataSandi) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const kunci = await turunkanKunci(kataSandi, salt);
+    const sandi = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, kunci, new TextEncoder().encode(teks)));
+    const gabung = new Uint8Array(salt.length + iv.length + sandi.length);
+    gabung.set(salt, 0);
+    gabung.set(iv, salt.length);
+    gabung.set(sandi, salt.length + iv.length);
+    return keBase64(gabung);
+}
+
+async function aesBuka(teksSandi, kataSandi) {
+    const data = dariBase64(teksSandi);
+    if (data.length < 16 + 12 + 16) throw new Error('too short');
+    const kunci = await turunkanKunci(kataSandi, data.slice(0, 16));
+    const polos = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, kunci, data.slice(28));
+    return new TextDecoder().decode(polos);
+}
+
+function gantiMode() {
+    const mode = ambilMode();
+    const aes = mode === 'AES' || mode === 'AES_DECODE';
+    document.getElementById('panelEnlayr').hidden = aes;
+    document.getElementById('panelAes').hidden = !aes;
+    document.getElementById('inputText').placeholder = mode === 'AES_DECODE' || mode === 'DECODE'
+        ? 'Paste the coded message here...'
+        : 'Type your message here...';
+    tampilkanHasil('', false);
+}
+
+function lihatKunci(kotak) {
+    document.getElementById('kunciAes').type = kotak.checked ? 'text' : 'password';
+}
+
+async function prosesAes(mode) {
+    const teks = document.getElementById('inputText').value;
+    const kataSandi = document.getElementById('kunciAes').value;
+
+    if (!window.crypto || !crypto.subtle) {
+        tampilkanHasil('AES needs a secure (https) page. Please open Enlayr from its https address.', true);
+        return;
+    }
+    if (kataSandi === '') {
+        tampilkanHasil('Fill in the secret key first.', true);
+        return;
+    }
+    if (teks.trim() === '') {
+        tampilkanHasil(mode === 'AES' ? 'Type a message first.' : 'Paste the coded message first.', true);
+        return;
+    }
+
+    tampilkanHasil(mode === 'AES' ? 'Locking…' : 'Unlocking…', true);
+    try {
+        const hasil = mode === 'AES' ? await aesKunci(teks, kataSandi) : await aesBuka(teks.trim(), kataSandi);
+        tampilkanHasil(hasil, false);
+    } catch (e) {
+        tampilkanHasil('Could not open this message. The key is wrong, or the message was changed.', true);
+    }
+}
+
 function translateText() {
+    const modeSekarang = ambilMode();
+    if (modeSekarang === 'AES' || modeSekarang === 'AES_DECODE') {
+        prosesAes(modeSekarang);
+        return;
+    }
+
     const inputText = document.getElementById('inputText').value.toUpperCase();
     const semuaKunci = bacaSemuaKunci();
     const aktif = hitungLevelAktif(semuaKunci);
