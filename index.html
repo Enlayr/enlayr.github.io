@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enlayr — Layered Cipher</title>
-    <meta name="description" content="Enlayr turns your message into a cipher of up to 4 layers, and unlocks it again with the same keys.">
+    <meta name="description" content="Enlayr locks your message in up to 4 different layers (Vigenère, mixed alphabet, transposition, ADFGVX) and unlocks it again with the same keys.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,25 +44,25 @@
 
         <div id="panelEnlayr">
         <div class="level">
-            <label for="kunci1">Level 1 <span class="ket">first letter only</span></label>
+            <label for="kunci1">Level 1 <span class="ket">Vigenère · every letter shifts</span></label>
             <input type="text" id="kunci1" placeholder="e.g. Mountain" autocomplete="off" oninput="cekKunci()">
             <small id="info1" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci2">Level 2 <span class="ket">every letter counts</span></label>
+            <label for="kunci2">Level 2 <span class="ket">Mixed alphabet · letters swapped</span></label>
             <input type="text" id="kunci2" placeholder="e.g. Canopy" autocomplete="off" oninput="cekKunci()">
             <small id="info2" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci3">Level 3 <span class="ket">every letter counts</span></label>
+            <label for="kunci3">Level 3 <span class="ket">Transposition · letters reordered</span></label>
             <input type="text" id="kunci3" placeholder="e.g. River" autocomplete="off" oninput="cekKunci()">
             <small id="info3" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci4">Level 4 <span class="ket">every letter counts</span></label>
+            <label for="kunci4">Level 4 <span class="ket">ADFGVX · split &amp; scramble</span></label>
             <input type="text" id="kunci4" placeholder="e.g. Thunder" autocomplete="off" oninput="cekKunci()">
             <small id="info4" class="info"></small>
         </div>
