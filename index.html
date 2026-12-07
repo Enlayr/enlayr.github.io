@@ -35,12 +35,23 @@
         </header>
         <p class="tagline">Secrets, Layered.</p>
 
-        <div class="mode" role="radiogroup" aria-label="Mode">
-            <label><input type="radio" name="mode" value="CODE" checked onchange="gantiMode()"> Code</label>
-            <label><input type="radio" name="mode" value="DECODE" onchange="gantiMode()"> Decode</label>
-            <label><input type="radio" name="mode" value="AES" onchange="gantiMode()"> AES</label>
-            <label><input type="radio" name="mode" value="AES_DECODE" onchange="gantiMode()"> AES Decode</label>
+        <div class="pilihan">
+            <div class="grup">
+                <span class="grup-judul" id="judulMetode">Method</span>
+                <div class="mode" role="radiogroup" aria-labelledby="judulMetode">
+                    <label><input type="radio" name="metode" value="LAYERED" checked onchange="gantiMode()"> Layered</label>
+                    <label><input type="radio" name="metode" value="AES" onchange="gantiMode()"> AES</label>
+                </div>
+            </div>
+            <div class="grup">
+                <span class="grup-judul" id="judulArah">Direction</span>
+                <div class="mode" role="radiogroup" aria-labelledby="judulArah">
+                    <label><input type="radio" name="arah" value="LOCK" checked onchange="gantiMode()"> Lock</label>
+                    <label><input type="radio" name="arah" value="UNLOCK" onchange="gantiMode()"> Unlock</label>
+                </div>
+            </div>
         </div>
+        <p id="penjelasanMetode" class="penjelasan-metode"></p>
 
         <div id="panelEnlayr">
         <div class="level">
@@ -78,7 +89,7 @@
         </div>
 
         <textarea id="inputText" placeholder="Type your message here..."></textarea>
-        <button onclick="translateText()">Convert</button>
+        <button id="convertButton" onclick="translateText()">Lock message</button>
         <div id="lapisan" class="lapisan" aria-live="polite" hidden></div>
         <h2 class="judul-hasil">Result</h2>
         <p id="resultText"></p>

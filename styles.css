@@ -145,12 +145,35 @@ h2 {
 }
 
 /* ===== Mode switch ===== */
+.pilihan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+}
+
+.grup-judul {
+    display: block;
+    margin-bottom: var(--s2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.penjelasan-metode {
+    min-height: 2.6em;
+    margin-top: var(--s3);
+    margin-bottom: 0;
+    font-size: 0.8125rem;
+    color: var(--text-dim);
+}
+
 .mode {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s1);
     padding: var(--s1);
-    margin-bottom: var(--s2);
     background: var(--ink-field);
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -494,10 +517,6 @@ button:disabled {
 
     .container {
         padding: var(--s5) var(--s4) var(--s4);
-    }
-
-    .mode {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     h1 {

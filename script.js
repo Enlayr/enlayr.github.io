@@ -458,10 +458,23 @@ async function simpanGambar() {
 }
 
 // ===== Tampilan =====
+// Dua pilihan terpisah: Metode (Layered / AES) dan Arah (Lock / Unlock).
+// Digabung lagi jadi satu kode mode yang dipakai di seluruh skrip.
 function ambilMode() {
-    const pilihan = document.querySelector('input[name="mode"]:checked');
-    return pilihan ? pilihan.value : 'CODE';
+    const metode = document.querySelector('input[name="metode"]:checked');
+    const arah = document.querySelector('input[name="arah"]:checked');
+    const aes = metode && metode.value === 'AES';
+    const buka = arah && arah.value === 'UNLOCK';
+    if (aes) return buka ? 'AES_DECODE' : 'AES';
+    return buka ? 'DECODE' : 'CODE';
 }
+
+const PENJELASAN = {
+    CODE: 'Layered: hide your message under up to 4 classic cipher layers. Fun and historical, not for real secrets.',
+    DECODE: 'Layered: fill in the same keys that were used to lock the message, then paste it below.',
+    AES: 'AES: modern, bank-grade encryption. Use this for messages that must stay secret.',
+    AES_DECODE: 'AES: enter the same secret key that was used to lock the message, then paste it below.'
+};
 
 function bacaSemuaKunci() {
     const semua = [];
@@ -604,6 +617,10 @@ function gantiMode() {
     document.getElementById('inputText').placeholder = mode === 'AES_DECODE' || mode === 'DECODE'
         ? 'Paste the coded message here...'
         : 'Type your message here...';
+    document.getElementById('convertButton').textContent =
+        mode === 'DECODE' || mode === 'AES_DECODE' ? 'Unlock message' : 'Lock message';
+    document.getElementById('penjelasanMetode').textContent = PENJELASAN[mode];
+    document.getElementById('kunciAes').placeholder = mode === 'AES_DECODE' ? 'Enter the secret key' : 'Choose a strong key';
     nomorAnimasi++;
     document.getElementById('lapisan').hidden = true;
     tampilkanHasil('', false);
@@ -704,3 +721,5 @@ function salinCadangan(text, selesai) {
     }
     document.body.removeChild(area);
 }
+
+gantiMode();
