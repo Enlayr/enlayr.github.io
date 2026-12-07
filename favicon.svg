@@ -5,14 +5,14 @@
     </clipPath>
   </defs>
   <g clip-path="url(#blok)">
-    <rect x="24" y="24" width="112" height="112" fill="#0A1A3F"/>
+    <rect x="24" y="24" width="112" height="112" fill="#080F1B"/>
     <g transform="rotate(-45 80 80)">
-      <rect x="-40" y="-14" width="240" height="28" fill="#F5F8FF" fill-opacity="0.35"/>
-      <rect x="-40" y="18" width="240" height="28" fill="#F5F8FF" fill-opacity="0.6"/>
-      <rect x="-40" y="50" width="240" height="28" fill="#00D1FF"/>
-      <rect x="-40" y="82" width="240" height="28" fill="#F5F8FF"/>
-      <rect x="-40" y="114" width="240" height="28" fill="#F5F8FF" fill-opacity="0.6"/>
-      <rect x="-40" y="146" width="240" height="28" fill="#F5F8FF" fill-opacity="0.35"/>
+      <rect x="-40" y="-14" width="240" height="28" fill="#329DD2" fill-opacity="0.35"/>
+      <rect x="-40" y="18" width="240" height="28" fill="#329DD2" fill-opacity="0.6"/>
+      <rect x="-40" y="50" width="240" height="28" fill="#FF4C2B"/>
+      <rect x="-40" y="82" width="240" height="28" fill="#329DD2"/>
+      <rect x="-40" y="114" width="240" height="28" fill="#329DD2" fill-opacity="0.6"/>
+      <rect x="-40" y="146" width="240" height="28" fill="#329DD2" fill-opacity="0.35"/>
     </g>
   </g>
 </svg>

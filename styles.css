@@ -1,29 +1,36 @@
-/* Palet Cyber Navy: Deep Navy (dasar), Ice White (teks), Electric Cyan (aksen) */
+/* Palet Midnight: Midnight Ink (dasar), putih lembut (teks), Azure Blue (judul & garis), Vermilion Orange (tombol) */
 :root {
-    --biru: #0A1A3F;
-    --biru-gelap: #06112B;
-    --biru-kartu: #10244F;
-    --biru-kolom: #081530;
-    --biru-garis: rgba(245, 248, 255, 0.16);
-    --putih: #F5F8FF;
-    --putih-redup: rgba(245, 248, 255, 0.66);
-    --pink: #00D1FF;
-    --pink-terang: #5CE1FF;
-    --pink-redup: rgba(0, 209, 255, 0.35);
-    --teks-aksen: #06112B;
+    --biru: #080F1B;
+    --biru-gelap: #050A12;
+    --biru-kartu: #0D1828;
+    --biru-kolom: #060C16;
+    --biru-garis: rgba(50, 157, 210, 0.22);
+    --putih: #E6EEF5;
+    --putih-redup: rgba(230, 238, 245, 0.68);
+    --azure: #329DD2;
+    --kuning: #F5C542;
+    --pink: #FF4C2B;
+    --pink-terang: #FF6B4F;
+    --pink-redup: rgba(255, 76, 43, 0.35);
+    --teks-aksen: #080F1B;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--biru-gelap);
+}
+
 body {
     font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
     background:
-        radial-gradient(circle at 15% 0%, rgba(0, 209, 255, 0.22), transparent 40%),
-        radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.08), transparent 45%),
+        radial-gradient(circle at 15% 0%, rgba(255, 76, 43, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 100%, rgba(50, 157, 210, 0.10), transparent 45%),
         linear-gradient(180deg, var(--biru) 0%, var(--biru-gelap) 100%);
     background-attachment: fixed;
+    background-color: var(--biru-gelap);
     color: var(--putih);
     text-align: center;
     margin: 0;
@@ -40,8 +47,8 @@ body {
     border-radius: 20px;
     box-shadow:
         0 24px 60px rgba(2, 6, 20, 0.65),
-        0 0 40px rgba(0, 209, 255, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 0 40px rgba(255, 76, 43, 0.12),
+        inset 0 1px 0 rgba(50, 157, 210, 0.12);
 }
 
 .brand {
@@ -55,7 +62,7 @@ body {
     width: 52px;
     height: 52px;
     flex-shrink: 0;
-    filter: drop-shadow(0 0 12px rgba(0, 209, 255, 0.35));
+    filter: drop-shadow(0 0 12px rgba(255, 76, 43, 0.35));
 }
 
 h1 {
@@ -64,7 +71,7 @@ h1 {
     font-weight: 700;
     letter-spacing: 8px;
     margin: 0;
-    color: var(--putih);
+    color: var(--azure);
 }
 
 .tagline {
@@ -88,7 +95,7 @@ h2 {
     font-family: 'Cinzel', Georgia, serif;
     font-size: 1rem;
     letter-spacing: 2px;
-    color: var(--pink-terang);
+    color: var(--azure);
     margin: 26px 0 10px;
 }
 
@@ -112,8 +119,8 @@ select, textarea {
 }
 
 select:focus, textarea:focus {
-    border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.22);
+    border-color: var(--azure);
+    box-shadow: 0 0 0 3px rgba(50, 157, 210, 0.25);
 }
 
 textarea {
@@ -132,15 +139,15 @@ button {
     letter-spacing: 1px;
     color: var(--teks-aksen);
     border: none;
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #00A8D6);
-    box-shadow: 0 8px 22px rgba(0, 209, 255, 0.35);
+    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #E63A1A);
+    box-shadow: 0 8px 22px rgba(255, 76, 43, 0.35);
     transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
 }
 
 button:hover:not(:disabled) {
     transform: translateY(-1px);
     filter: brightness(1.06);
-    box-shadow: 0 12px 28px rgba(0, 209, 255, 0.5);
+    box-shadow: 0 12px 28px rgba(255, 76, 43, 0.5);
 }
 
 button:active:not(:disabled) {
@@ -152,9 +159,9 @@ button:active:not(:disabled) {
     min-height: 56px;
     margin: 0 auto;
     padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(50, 157, 210, 0.06);
     border: 1px solid var(--biru-garis);
-    border-left: 4px solid var(--pink);
+    border-left: 4px solid var(--azure);
     border-radius: 12px;
     color: var(--putih);
     font-family: 'Courier New', monospace;
@@ -169,14 +176,14 @@ button:active:not(:disabled) {
 #copyButton {
     background: transparent;
     color: var(--putih);
-    border: 1px solid var(--pink);
+    border: 1px solid var(--azure);
     box-shadow: none;
 }
 
 #copyButton:hover:not(:disabled) {
-    background: var(--pink);
+    background: var(--azure);
     color: var(--teks-aksen);
-    box-shadow: 0 8px 22px rgba(0, 209, 255, 0.4);
+    box-shadow: 0 8px 22px rgba(50, 157, 210, 0.4);
 }
 
 #copyButton:disabled {
@@ -222,9 +229,9 @@ button:active:not(:disabled) {
 }
 
 .mode label:has(input:checked) {
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #00A8D6);
+    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #E63A1A);
     color: var(--teks-aksen);
-    box-shadow: 0 6px 16px rgba(0, 209, 255, 0.35);
+    box-shadow: 0 6px 16px rgba(255, 76, 43, 0.35);
 }
 
 .mode label:has(input:focus-visible) {
@@ -245,7 +252,7 @@ button:active:not(:disabled) {
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 1px;
-    color: var(--putih);
+    color: var(--azure);
     margin-bottom: 6px;
 }
 
@@ -272,8 +279,8 @@ button:active:not(:disabled) {
 }
 
 .level input:focus {
-    border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(0, 209, 255, 0.22);
+    border-color: var(--azure);
+    box-shadow: 0 0 0 3px rgba(50, 157, 210, 0.25);
 }
 
 .level input::placeholder {
@@ -289,7 +296,7 @@ button:active:not(:disabled) {
 }
 
 .info.peringatan {
-    color: var(--pink-terang);
+    color: var(--kuning);
 }
 
 .ringkasan {
@@ -298,7 +305,7 @@ button:active:not(:disabled) {
     margin: 14px auto 4px;
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--pink-terang);
+    color: var(--azure);
     text-align: left;
 }
 
@@ -308,6 +315,72 @@ button:active:not(:disabled) {
     font-weight: 400;
     letter-spacing: 0;
     border-left-color: var(--putih-redup);
+}
+
+/* Animasi lapisan */
+.lapisan {
+    max-width: 440px;
+    margin: 18px auto 0;
+    text-align: left;
+}
+
+.lapis {
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--biru-garis);
+    border-radius: 12px;
+    background: var(--biru-kolom);
+    opacity: 0.35;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+
+.lapis.aktif {
+    opacity: 1;
+    border-color: rgba(50, 157, 210, 0.55);
+}
+
+.lapis-kepala {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.lapis-nama {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--azure);
+    white-space: nowrap;
+}
+
+.lapis-ket {
+    font-size: 0.75rem;
+    color: var(--putih-redup);
+}
+
+.lapis-isi {
+    min-height: 1.4em;
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--putih);
+    word-break: break-all;
+}
+
+#imageButton {
+    margin-top: 0;
+    background: transparent;
+    color: var(--putih);
+    border: 1px solid var(--azure);
+    box-shadow: none;
+}
+
+#imageButton:hover {
+    background: var(--azure);
+    color: var(--teks-aksen);
+    box-shadow: 0 8px 22px rgba(50, 157, 210, 0.4);
 }
 
 [hidden] {

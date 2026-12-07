@@ -22,12 +22,12 @@
                 </defs>
                 <g clip-path="url(#blokLogo)">
                     <g transform="rotate(-45 80 80)">
-                        <rect x="-40" y="-14" width="240" height="28" fill="#F5F8FF" fill-opacity="0.35"/>
-                        <rect x="-40" y="18" width="240" height="28" fill="#F5F8FF" fill-opacity="0.6"/>
-                        <rect x="-40" y="50" width="240" height="28" fill="#00D1FF"/>
-                        <rect x="-40" y="82" width="240" height="28" fill="#F5F8FF"/>
-                        <rect x="-40" y="114" width="240" height="28" fill="#F5F8FF" fill-opacity="0.6"/>
-                        <rect x="-40" y="146" width="240" height="28" fill="#F5F8FF" fill-opacity="0.35"/>
+                        <rect x="-40" y="-14" width="240" height="28" fill="#329DD2" fill-opacity="0.35"/>
+                        <rect x="-40" y="18" width="240" height="28" fill="#329DD2" fill-opacity="0.6"/>
+                        <rect x="-40" y="50" width="240" height="28" fill="#FF4C2B"/>
+                        <rect x="-40" y="82" width="240" height="28" fill="#329DD2"/>
+                        <rect x="-40" y="114" width="240" height="28" fill="#329DD2" fill-opacity="0.6"/>
+                        <rect x="-40" y="146" width="240" height="28" fill="#329DD2" fill-opacity="0.35"/>
                     </g>
                 </g>
             </svg>
@@ -79,9 +79,11 @@
 
         <textarea id="inputText" placeholder="Type your message here..."></textarea>
         <button onclick="translateText()">Convert</button>
+        <div id="lapisan" class="lapisan" aria-live="polite" hidden></div>
         <h2>Result</h2>
         <p id="resultText"></p>
         <button id="copyButton" onclick="copyResult()" disabled>Copy</button>
+        <button id="imageButton" onclick="simpanGambar()" hidden>Save as image</button>
     </div>
 
     <script src="script.js"></script>
