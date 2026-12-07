@@ -1,18 +1,44 @@
-/* Palet Midnight: Midnight Ink (dasar), putih lembut (teks), Azure Blue (judul & garis), Vermilion Orange (tombol) */
+/* Enlayr — Midnight palette
+   Midnight Ink (base) · soft white (text) · Azure Blue (structure) · Vermilion Orange (action)
+   Two typefaces only: Space Grotesk (interface) + JetBrains Mono (cipher text).
+   Spacing follows a 4px scale. */
 :root {
-    --biru: #080F1B;
-    --biru-gelap: #050A12;
-    --biru-kartu: #0D1828;
-    --biru-kolom: #060C16;
-    --biru-garis: rgba(50, 157, 210, 0.22);
-    --putih: #E6EEF5;
-    --putih-redup: rgba(230, 238, 245, 0.68);
+    /* Colour */
+    --ink: #080F1B;
+    --ink-deep: #050A12;
+    --ink-card: #0D1828;
+    --ink-field: #060C16;
+    --line: rgba(50, 157, 210, 0.22);
+    --line-strong: rgba(50, 157, 210, 0.55);
+    --text: #E6EEF5;
+    --text-dim: rgba(230, 238, 245, 0.68);
     --azure: #329DD2;
-    --kuning: #F5C542;
-    --pink: #FF4C2B;
-    --pink-terang: #FF6B4F;
-    --pink-redup: rgba(255, 76, 43, 0.35);
-    --teks-aksen: #080F1B;
+    --azure-soft: rgba(50, 157, 210, 0.08);
+    --vermilion: #FF4C2B;
+    --vermilion-light: #FF6B4F;
+    --vermilion-deep: #E63A1A;
+    --warn: #FF9A85;            /* warm tint of the accent, instead of an off-palette yellow */
+    --on-accent: #080F1B;
+
+    /* Type */
+    --font-ui: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* Spacing (4px scale) */
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+    --s7: 48px;
+
+    /* Shape & motion */
+    --radius: 12px;
+    --radius-lg: 20px;
+    --width: 440px;
+    --ease: 0.2s ease;
+    --accent-gradient: linear-gradient(135deg, var(--vermilion-light), var(--vermilion) 55%, var(--vermilion-deep));
 }
 
 * {
@@ -20,187 +46,113 @@
 }
 
 html {
-    background-color: var(--biru-gelap);
+    background-color: var(--ink-deep);
 }
 
 body {
-    font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
     background:
         radial-gradient(circle at 15% 0%, rgba(255, 76, 43, 0.12), transparent 40%),
         radial-gradient(circle at 90% 100%, rgba(50, 157, 210, 0.10), transparent 45%),
-        linear-gradient(180deg, var(--biru) 0%, var(--biru-gelap) 100%);
+        linear-gradient(180deg, var(--ink) 0%, var(--ink-deep) 100%);
     background-attachment: fixed;
-    background-color: var(--biru-gelap);
-    color: var(--putih);
-    text-align: center;
+    color: var(--text);
     margin: 0;
-    padding: 40px 20px;
+    padding: var(--s7) var(--s5);
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
 .container {
     max-width: 560px;
     margin: 0 auto;
-    padding: 36px 32px;
-    background: linear-gradient(160deg, var(--biru-kartu), var(--biru) 70%);
-    border: 1px solid var(--biru-garis);
-    border-radius: 20px;
+    padding: var(--s6) var(--s6) var(--s5);
+    background: linear-gradient(160deg, var(--ink-card), var(--ink) 70%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
     box-shadow:
         0 24px 60px rgba(2, 6, 20, 0.65),
-        0 0 40px rgba(255, 76, 43, 0.12),
+        0 0 40px rgba(255, 76, 43, 0.10),
         inset 0 1px 0 rgba(50, 157, 210, 0.12);
 }
 
+.container > * {
+    max-width: var(--width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== Brand ===== */
 .brand {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: var(--s3);
 }
 
 .brand-logo {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
     filter: drop-shadow(0 0 12px rgba(255, 76, 43, 0.35));
 }
 
 h1 {
-    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
-    font-size: 2.4rem;
+    font-size: 2.25rem;
     font-weight: 700;
-    letter-spacing: 8px;
-    margin: 0;
+    letter-spacing: 0.3em;
+    margin: 0 -0.3em 0 0;   /* cancels trailing letter-spacing so the word sits optically centred */
     color: var(--azure);
+    line-height: 1;
 }
 
 .tagline {
-    margin: 10px 0 0;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    color: var(--putih-redup);
+    margin: var(--s3) auto 0;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
 .tagline::after {
     content: '';
     display: block;
-    width: 90px;
-    height: 3px;
-    margin: 16px auto 20px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    width: 80px;
+    height: 2px;
+    margin: var(--s4) auto var(--s5);
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--vermilion), transparent);
+}
+
+/* ===== Small uppercase labels (one style everywhere) ===== */
+h2,
+.level label,
+.lapis-nama {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azure);
 }
 
 h2 {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    color: var(--azure);
-    margin: 26px 0 10px;
+    margin: var(--s5) auto var(--s2);
 }
 
-select, textarea, button {
-    display: block;
-    margin: 12px auto;
-    padding: 12px 14px;
-    font-family: inherit;
-    font-size: 16px;
-    width: 100%;
-    max-width: 440px;
-    border-radius: 12px;
-}
-
-select, textarea {
-    background: var(--biru-kolom);
-    color: var(--putih);
-    border: 1px solid var(--biru-garis);
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-select:focus, textarea:focus {
-    border-color: var(--azure);
-    box-shadow: 0 0 0 3px rgba(50, 157, 210, 0.25);
-}
-
-textarea {
-    height: 150px;
-    resize: vertical;
-    line-height: 1.5;
-}
-
-textarea::placeholder {
-    color: var(--putih-redup);
-}
-
-button {
-    cursor: pointer;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--teks-aksen);
-    border: none;
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #E63A1A);
-    box-shadow: 0 8px 22px rgba(255, 76, 43, 0.35);
-    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
-}
-
-button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: 0 12px 28px rgba(255, 76, 43, 0.5);
-}
-
-button:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-#resultText {
-    max-width: 440px;
-    min-height: 56px;
-    margin: 0 auto;
-    padding: 14px 16px;
-    background: rgba(50, 157, 210, 0.06);
-    border: 1px solid var(--biru-garis);
-    border-left: 4px solid var(--azure);
-    border-radius: 12px;
-    color: var(--putih);
-    font-family: 'Courier New', monospace;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-align: left;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-
-#copyButton {
-    background: transparent;
-    color: var(--putih);
-    border: 1px solid var(--azure);
-    box-shadow: none;
-}
-
-#copyButton:hover:not(:disabled) {
-    background: var(--azure);
-    color: var(--teks-aksen);
-    box-shadow: 0 8px 22px rgba(50, 157, 210, 0.4);
-}
-
-#copyButton:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-/* Pilihan mode Code / Decode */
+/* ===== Mode switch ===== */
 .mode {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 440px;
-    margin: 0 auto 8px;
-    padding: 4px;
-    gap: 4px;
-    background: var(--biru-kolom);
-    border: 1px solid var(--biru-garis);
+    gap: var(--s1);
+    padding: var(--s1);
+    margin-bottom: var(--s2);
+    background: var(--ink-field);
+    border: 1px solid var(--line);
     border-radius: 14px;
 }
 
@@ -211,236 +163,354 @@ button:active:not(:disabled) {
 }
 
 .mode label {
-    flex: 1;
     display: block;
+    text-align: center;
     cursor: pointer;
     padding: 10px 0;
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
     white-space: nowrap;
-    color: var(--putih-redup);
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    color: var(--text-dim);
+    transition: background var(--ease), color var(--ease), box-shadow var(--ease);
 }
 
 .mode label:hover {
-    color: var(--putih);
+    color: var(--text);
+    background: var(--azure-soft);
 }
 
 .mode label:has(input:checked) {
-    background: linear-gradient(135deg, var(--pink-terang), var(--pink) 55%, #E63A1A);
-    color: var(--teks-aksen);
-    box-shadow: 0 6px 16px rgba(255, 76, 43, 0.35);
+    background: var(--accent-gradient);
+    color: var(--on-accent);
+    box-shadow: 0 6px 16px rgba(255, 76, 43, 0.30);
 }
 
 .mode label:has(input:focus-visible) {
-    outline: 2px solid var(--putih);
+    outline: 2px solid var(--text);
     outline-offset: -2px;
 }
 
-/* Kolom sandi level */
+/* ===== Key fields ===== */
 .level {
-    max-width: 440px;
-    margin: 14px auto 0;
-    text-align: left;
+    margin-top: var(--s4);
 }
 
 .level label {
-    display: block;
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+}
+
+.level .no {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0;
     color: var(--azure);
-    margin-bottom: 6px;
+    background: var(--azure-soft);
+    border: 1px solid var(--line);
 }
 
 .level .ket {
-    font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
+    margin-left: auto;
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0;
-    color: var(--putih-redup);
-    margin-left: 6px;
+    text-transform: none;
+    color: var(--text-dim);
 }
 
-.level input {
+/* One look for every field */
+.level input[type="text"],
+.level input[type="password"],
+textarea {
+    display: block;
     width: 100%;
-    padding: 12px 14px;
+    padding: var(--s3) 14px;
     font-family: inherit;
     font-size: 16px;
-    border-radius: 12px;
-    background: var(--biru-kolom);
-    color: var(--putih);
-    border: 1px solid var(--biru-garis);
+    color: var(--text);
+    background: var(--ink-field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color var(--ease), box-shadow var(--ease);
 }
 
-.level input:focus {
+.level input[type="text"]:hover,
+.level input[type="password"]:hover,
+textarea:hover {
+    border-color: rgba(50, 157, 210, 0.38);
+}
+
+.level input:focus,
+textarea:focus {
     border-color: var(--azure);
     box-shadow: 0 0 0 3px rgba(50, 157, 210, 0.25);
 }
 
-.level input::placeholder {
-    color: var(--putih-redup);
+.level input::placeholder,
+textarea::placeholder {
+    color: rgba(230, 238, 245, 0.45);
+}
+
+textarea {
+    height: 150px;
+    margin-top: var(--s5);
+    resize: vertical;
 }
 
 .info {
     display: block;
-    min-height: 1em;
-    margin-top: 5px;
-    font-size: 0.8rem;
-    color: var(--putih-redup);
+    min-height: 1.2em;
+    margin-top: var(--s1);
+    font-size: 0.8125rem;
+    color: var(--text-dim);
 }
 
 .info.peringatan {
-    color: var(--kuning);
+    color: var(--warn);
 }
 
 .ringkasan {
-    max-width: 440px;
-    min-height: 1em;
-    margin: 14px auto 4px;
-    font-size: 0.85rem;
+    min-height: 1.2em;
+    margin-top: var(--s4);
+    margin-bottom: 0;
+    padding-left: var(--s3);
+    border-left: 2px solid var(--line-strong);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.ringkasan:empty {
+    border-left-color: transparent;
+}
+
+.level .lihat {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: var(--s2) 0 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+.level .lihat input {
+    accent-color: var(--vermilion);
+}
+
+/* ===== Buttons ===== */
+button {
+    display: block;
+    width: 100%;
+    margin-top: var(--s3);
+    padding: 14px var(--s4);
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--azure);
-    text-align: left;
+    letter-spacing: 0.04em;
+    color: var(--on-accent);
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 22px rgba(255, 76, 43, 0.30);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s, background var(--ease), color var(--ease);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 28px rgba(255, 76, 43, 0.45);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+button.sekunder {
+    margin-top: 0;
+    padding: 10px var(--s4);
+    font-size: 0.9375rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+}
+
+button.sekunder:hover:not(:disabled) {
+    filter: none;
+    color: var(--on-accent);
+    background: var(--azure);
+    border-color: var(--azure);
+    box-shadow: 0 8px 22px rgba(50, 157, 210, 0.35);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.aksi {
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s3);
+}
+
+.aksi button {
+    flex: 1;
+}
+
+/* ===== Result ===== */
+#resultText {
+    min-height: 56px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 14px var(--s4);
+    background: var(--azure-soft);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--azure);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#resultText:empty::before {
+    content: 'Your result appears here';
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: rgba(230, 238, 245, 0.35);
 }
 
 #resultText.galat {
-    color: var(--putih-redup);
-    font-family: inherit;
+    color: var(--text-dim);
+    font-family: var(--font-ui);
     font-weight: 400;
     letter-spacing: 0;
-    border-left-color: var(--putih-redup);
+    border-left-color: var(--warn);
 }
 
-/* Animasi lapisan */
+/* ===== Layer animation ===== */
 .lapisan {
-    max-width: 440px;
-    margin: 18px auto 0;
-    text-align: left;
+    margin-top: var(--s5);
 }
 
 .lapis {
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    border: 1px solid var(--biru-garis);
-    border-radius: 12px;
-    background: var(--biru-kolom);
+    padding: var(--s3) 14px;
+    margin-bottom: var(--s2);
+    background: var(--ink-field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     opacity: 0.35;
     transition: opacity 0.3s, border-color 0.3s;
 }
 
 .lapis.aktif {
     opacity: 1;
-    border-color: rgba(50, 157, 210, 0.55);
+    border-color: var(--line-strong);
 }
 
 .lapis-kepala {
     display: flex;
-    gap: 10px;
+    gap: var(--s3);
     align-items: baseline;
-    margin-bottom: 4px;
+    margin-bottom: var(--s1);
 }
 
 .lapis-nama {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--azure);
     white-space: nowrap;
+    font-size: 0.75rem;
 }
 
 .lapis-ket {
     font-size: 0.75rem;
-    color: var(--putih-redup);
+    color: var(--text-dim);
 }
 
 .lapis-isi {
     min-height: 1.4em;
-    font-family: 'Courier New', monospace;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--putih);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text);
     word-break: break-all;
 }
 
-#imageButton {
-    margin-top: 0;
-    background: transparent;
-    color: var(--putih);
-    border: 1px solid var(--azure);
-    box-shadow: none;
-}
-
-#imageButton:hover {
-    background: var(--azure);
-    color: var(--teks-aksen);
-    box-shadow: 0 8px 22px rgba(50, 157, 210, 0.4);
-}
-
+/* ===== Footer ===== */
 .tanda-tangan {
-    margin: 28px auto 0;
-    padding-top: 16px;
-    max-width: 440px;
-    border-top: 1px solid var(--biru-garis);
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    color: var(--putih-redup);
+    margin-top: var(--s6);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
 }
 
 .tanda-tangan span {
-    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
     font-weight: 700;
-    color: var(--pink);
+    color: var(--vermilion);
 }
 
 [hidden] {
     display: none !important;
 }
 
-.level .lihat {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 8px 0 0;
-    font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--putih-redup);
-    cursor: pointer;
-}
-
-.level .lihat input {
-    width: auto;
-    accent-color: var(--pink);
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
 
 @media (max-width: 480px) {
+    body {
+        padding: var(--s5) var(--s3);
+    }
+
+    .container {
+        padding: var(--s5) var(--s4) var(--s4);
+    }
+
     .mode {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    body {
-        padding: 20px 12px;
-    }
-
-    .container {
-        padding: 28px 18px;
-    }
-
     h1 {
-        font-size: 1.9rem;
-        letter-spacing: 6px;
+        font-size: 1.875rem;
     }
 
     .brand-logo {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .level label {
+        flex-wrap: wrap;
+        row-gap: var(--s1);
     }
 }

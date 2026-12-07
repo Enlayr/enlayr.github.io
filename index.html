@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,25 +44,25 @@
 
         <div id="panelEnlayr">
         <div class="level">
-            <label for="kunci1">Level 1 <span class="ket">Vigenère · every letter shifts</span></label>
+            <label for="kunci1"><span class="no">01</span> Vigenère <span class="ket">every letter shifts</span></label>
             <input type="text" id="kunci1" placeholder="e.g. Mountain" autocomplete="off" oninput="cekKunci()">
             <small id="info1" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci2">Level 2 <span class="ket">Mixed alphabet · letters swapped</span></label>
+            <label for="kunci2"><span class="no">02</span> Mixed alphabet <span class="ket">letters swapped</span></label>
             <input type="text" id="kunci2" placeholder="e.g. Canopy" autocomplete="off" oninput="cekKunci()">
             <small id="info2" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci3">Level 3 <span class="ket">Transposition · letters reordered</span></label>
+            <label for="kunci3"><span class="no">03</span> Transposition <span class="ket">letters reordered</span></label>
             <input type="text" id="kunci3" placeholder="e.g. River" autocomplete="off" oninput="cekKunci()">
             <small id="info3" class="info"></small>
         </div>
 
         <div class="level">
-            <label for="kunci4">Level 4 <span class="ket">ADFGVX · split &amp; scramble</span></label>
+            <label for="kunci4"><span class="no">04</span> ADFGVX <span class="ket">split &amp; scramble</span></label>
             <input type="text" id="kunci4" placeholder="e.g. Thunder" autocomplete="off" oninput="cekKunci()">
             <small id="info4" class="info"></small>
         </div>
@@ -71,7 +71,7 @@
         </div>
 
         <div id="panelAes" class="level" hidden>
-            <label for="kunciAes">Secret key <span class="ket">AES-256 · bank-grade lock</span></label>
+            <label for="kunciAes"><span class="no">AES</span> Secret key <span class="ket">AES-256 · bank-grade lock</span></label>
             <input type="password" id="kunciAes" placeholder="Choose a strong key" autocomplete="off">
             <label class="lihat"><input type="checkbox" onchange="lihatKunci(this)"> Show key</label>
             <small class="info">Share this key privately. Without it, the message can never be opened.</small>
@@ -80,10 +80,12 @@
         <textarea id="inputText" placeholder="Type your message here..."></textarea>
         <button onclick="translateText()">Convert</button>
         <div id="lapisan" class="lapisan" aria-live="polite" hidden></div>
-        <h2>Result</h2>
+        <h2 class="judul-hasil">Result</h2>
         <p id="resultText"></p>
-        <button id="copyButton" onclick="copyResult()" disabled>Copy</button>
-        <button id="imageButton" onclick="simpanGambar()" hidden>Save as image</button>
+        <div class="aksi">
+            <button id="copyButton" class="sekunder" onclick="copyResult()" disabled>Copy</button>
+            <button id="imageButton" class="sekunder" onclick="simpanGambar()" hidden>Save as image</button>
+        </div>
         <footer class="tanda-tangan">by : <span>Meowing</span></footer>
     </div>
 

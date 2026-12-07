@@ -315,7 +315,7 @@ async function buatTelegram(teks, jumlahLevel) {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const W = 1080, PAD = 72;
     const WARNA = { latar: '#080F1B', kertas: '#0D1828', garis: 'rgba(50,157,210,0.35)', azure: '#329DD2', putih: '#E6EEF5', redup: 'rgba(230,238,245,0.6)', oranye: '#FF4C2B' };
-    const mono = '"Courier New", Courier, monospace';
+    const mono = '"JetBrains Mono", "Courier New", monospace';
     const ukur = document.createElement('canvas').getContext('2d');
     ukur.font = '700 44px ' + mono;
     const baris = bungkusBaris(ukur, teks, W - PAD * 2 - 48);
@@ -412,12 +412,12 @@ async function buatTelegram(teks, jumlahLevel) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '400 30px "Lato", "Segoe UI", Arial, sans-serif';
+    ctx.font = '400 30px "Space Grotesk", "Segoe UI", Arial, sans-serif';
     ctx.fillStyle = WARNA.redup;
     ctx.fillText('Unlock at ', PAD, yBawah + 56);
     const lebarAwal = ctx.measureText('Unlock at ').width;
     ctx.fillStyle = WARNA.azure;
-    ctx.font = '700 30px "Lato", "Segoe UI", Arial, sans-serif';
+    ctx.font = '700 30px "Space Grotesk", "Segoe UI", Arial, sans-serif';
     ctx.fillText('enlayr.github.io', PAD + lebarAwal, yBawah + 56);
 
     return new Promise(r => kanvas.toBlob(r, 'image/png'));
