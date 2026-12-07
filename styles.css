@@ -383,6 +383,22 @@ button:active:not(:disabled) {
     box-shadow: 0 8px 22px rgba(50, 157, 210, 0.4);
 }
 
+.tanda-tangan {
+    margin: 28px auto 0;
+    padding-top: 16px;
+    max-width: 440px;
+    border-top: 1px solid var(--biru-garis);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--putih-redup);
+}
+
+.tanda-tangan span {
+    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+    font-weight: 700;
+    color: var(--pink);
+}
+
 [hidden] {
     display: none !important;
 }
