@@ -39,15 +39,15 @@
             <div class="grup">
                 <span class="grup-judul" id="judulMetode">Method</span>
                 <div class="mode" role="radiogroup" aria-labelledby="judulMetode">
-                    <label><input type="radio" name="metode" value="LAYERED" checked onchange="gantiMode()"> Layered</label>
-                    <label><input type="radio" name="metode" value="AES" onchange="gantiMode()"> AES</label>
+                    <label><input type="radio" name="metode" value="LAYERED" checked> Layered</label>
+                    <label><input type="radio" name="metode" value="AES"> AES</label>
                 </div>
             </div>
             <div class="grup">
                 <span class="grup-judul" id="judulArah">Direction</span>
                 <div class="mode" role="radiogroup" aria-labelledby="judulArah">
-                    <label><input type="radio" name="arah" value="LOCK" checked onchange="gantiMode()"> Lock</label>
-                    <label><input type="radio" name="arah" value="UNLOCK" onchange="gantiMode()"> Unlock</label>
+                    <label><input type="radio" name="arah" value="LOCK" checked> Lock</label>
+                    <label><input type="radio" name="arah" value="UNLOCK"> Unlock</label>
                 </div>
             </div>
         </div>
@@ -56,25 +56,25 @@
         <div id="panelEnlayr">
         <div class="level">
             <label for="kunci1"><span class="no">01</span> Vigenère <span class="ket">every letter shifts</span></label>
-            <input type="text" id="kunci1" placeholder="e.g. Mountain" autocomplete="off" oninput="cekKunci()">
+            <input type="text" id="kunci1" placeholder="e.g. Mountain" autocomplete="off">
             <small id="info1" class="info"></small>
         </div>
 
         <div class="level">
             <label for="kunci2"><span class="no">02</span> Mixed alphabet <span class="ket">letters swapped</span></label>
-            <input type="text" id="kunci2" placeholder="e.g. Canopy" autocomplete="off" oninput="cekKunci()">
+            <input type="text" id="kunci2" placeholder="e.g. Canopy" autocomplete="off">
             <small id="info2" class="info"></small>
         </div>
 
         <div class="level">
             <label for="kunci3"><span class="no">03</span> Transposition <span class="ket">letters reordered</span></label>
-            <input type="text" id="kunci3" placeholder="e.g. River" autocomplete="off" oninput="cekKunci()">
+            <input type="text" id="kunci3" placeholder="e.g. River" autocomplete="off">
             <small id="info3" class="info"></small>
         </div>
 
         <div class="level">
             <label for="kunci4"><span class="no">04</span> ADFGVX <span class="ket">split &amp; scramble</span></label>
-            <input type="text" id="kunci4" placeholder="e.g. Thunder" autocomplete="off" oninput="cekKunci()">
+            <input type="text" id="kunci4" placeholder="e.g. Thunder" autocomplete="off">
             <small id="info4" class="info"></small>
         </div>
 
@@ -84,18 +84,18 @@
         <div id="panelAes" class="level" hidden>
             <label for="kunciAes"><span class="no">AES</span> Secret key <span class="ket">AES-256 · bank-grade lock</span></label>
             <input type="password" id="kunciAes" placeholder="Choose a strong key" autocomplete="off">
-            <label class="lihat"><input type="checkbox" onchange="lihatKunci(this)"> Show key</label>
+            <label class="lihat"><input type="checkbox" id="lihatKunci"> Show key</label>
             <small class="info">Share this key privately. Without it, the message can never be opened.</small>
         </div>
 
         <textarea id="inputText" placeholder="Type your message here..."></textarea>
-        <button id="convertButton" onclick="translateText()">Lock message</button>
+        <button id="convertButton">Lock message</button>
         <div id="lapisan" class="lapisan" aria-live="polite" hidden></div>
         <h2 class="judul-hasil">Result</h2>
         <p id="resultText"></p>
         <div class="aksi">
-            <button id="copyButton" class="sekunder" onclick="copyResult()" disabled>Copy</button>
-            <button id="imageButton" class="sekunder" onclick="simpanGambar()" hidden>Save as image</button>
+            <button id="copyButton" class="sekunder" disabled>Copy</button>
+            <button id="imageButton" class="sekunder" hidden>Save as image</button>
         </div>
         <footer class="tanda-tangan">by : <span>Meowing</span></footer>
     </div>

@@ -722,4 +722,19 @@ function salinCadangan(text, selesai) {
     document.body.removeChild(area);
 }
 
-gantiMode();
+// ===== Sambungkan tombol & kolom ke fungsinya =====
+// Semua perilaku diatur di sini, jadi index.html cukup berisi struktur halaman.
+function pasangPerilaku() {
+    document.querySelectorAll('input[name="metode"], input[name="arah"]')
+        .forEach(pilihan => pilihan.addEventListener('change', gantiMode));
+    for (let i = 1; i <= JUMLAH_LEVEL; i++) {
+        document.getElementById('kunci' + i).addEventListener('input', cekKunci);
+    }
+    document.getElementById('lihatKunci').addEventListener('change', e => lihatKunci(e.target));
+    document.getElementById('convertButton').addEventListener('click', translateText);
+    document.getElementById('copyButton').addEventListener('click', copyResult);
+    document.getElementById('imageButton').addEventListener('click', simpanGambar);
+    gantiMode();
+}
+
+pasangPerilaku();
